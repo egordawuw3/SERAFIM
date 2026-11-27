@@ -134,14 +134,14 @@ describe('POST /api/orders', () => {
       '1.1.1.10',
     )
     expect(res.status).toBe(201)
-    // 2 × 4 200 + 3 700 + 411 доставки + комиссия 2 × 269 + 237.
-    expect(((await res.json()) as { total: number }).total).toBe(13286)
+    // 2 × 4 200 + 3 900 + 411 доставки + комиссия 2 × 269 + 249.
+    expect(((await res.json()) as { total: number }).total).toBe(13498)
     const sent = cdekOrders.at(-1) as { packages: { weight: number; length: number; height: number; items: { amount: number; payment: { value: number } }[] }[] }
     // Худи — упаковка по умолчанию 600 г, 40×30×10; рюкзак — 500 г, 40×30×10: стопкой 40 × 30 × (10·2 + 10).
     expect(sent.packages[0]).toMatchObject({ weight: 1700, length: 40, height: 30 })
     expect(sent.packages[0].items.map((i) => [i.amount, i.payment.value])).toEqual([
       [2, 4469],
-      [1, 3937],
+      [1, 4149],
     ])
   })
 
